@@ -28,3 +28,9 @@ tools/build.sh
 **三、字体**：`python3 tools/fonts.py <noto-cjk 目录>`
 
 `nations.py` 是国界：哪些子领域归哪一国，人工智能一国收哪些主题。改了它，重跑第二步即可看到新版图（跨国引用要重跑普查）。
+
+**四、上线**：`python3 tools/zip.py` 重做离线版，推送 `main`，再把同一次提交推到 `gh-pages`（网页从这个分支发布）：
+
+```
+git push origin main main:gh-pages
+```
