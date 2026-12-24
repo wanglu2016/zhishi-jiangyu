@@ -1,0 +1,65 @@
+name: 全库普查
+on:
+  workflow_dispatch:
+    inputs:
+      limit: { description: '每组只读几个文件（0 = 全部）', default: '0' }
+  push:
+    paths: ['tools/census/**', '.github/workflows/census.yml']
+permissions:
+  contents: write
+concurrency: { group: census, cancel-in-progress: true }
+env:
+  LIMIT: ${{ github.event_name == 'push' && '1' || inputs.limit }}
+  SHARDS: '18'
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/census && python3 pass1.py ${{ matrix.i }} $SHARDS
+      - uses: actions/upload-artifact@v4
+        with: { name: "first-${{ matrix.i }}", path: tools/census/out, retention-days: 3, compression-level: 1 }
+  merge:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'first-*', path: tools/census/in }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/census && python3 merge.py in
+      - uses: actions/upload-artifact@v4
+        with: { name: merged, path: tools/census/out, retention-days: 3, compression-level: 1 }
+  second:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: merged, path: tools/census/in }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/census && python3 pass2.py ${{ matrix.i }} $SHARDS in
+      - uses: actions/upload-artifact@v4
+        with: { name: "second-${{ matrix.i }}", path: tools/census/out, retention-days: 3 }
+  finish:
+    needs: second
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: merged, path: tools/census/in1 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'second-*', path: tools/census/in2 }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/census && python3 finish.py in1 in2
+      - uses: actions/upload-artifact@v4
+        with: { name: census, path: data/census, retention-days: 14 }
+      - name: 提交
+        if: env.LIMIT == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/census && git diff --cached --quiet && exit 0
+          git commit -m "全库普查 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done; exit 1
