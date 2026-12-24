@@ -17,6 +17,17 @@ NN = len(NAT)
 NAT_OF = np.array([NAT.index(r['nation']) for r in ROWS] + [NN])   # 最后一格：不在名单里的主题
 AI = NAT.index('ai')
 
+# 不计入的记录。① Zenodo：谁都能传、不经审查的公共仓库，2024 年只占 0.3%，2026 年猛增到 9%，单独统计；
+# ② 名为论文、实为藏品目录、数据条目、旧文档成批补录的几处来源。字段：来源名、只排除哪一年（空 = 全部年份）
+BLOCK = [('Zenodo%', None), ('Time to knit', None), ('OLAC - Open Language%', None), ('Atlas of Living Australia', None), ('BioAtlas', None),
+         ('Editionsprogramm Fraktionsprotokolle', None), ('Institutional Digital Library (Federal Senate)', None), ('Digital Collections at %', None),
+         ('Numerical data and functional relationships%', None), ('HU Berlin - Felix Mendelssohn%', None), ('Natual Products Magnetic Resonance Database', None),
+         ('Small Bodies Node%', None), ('Hispana', None), ('ESCRS Abstracts', None), ('Columbia Academic Commons%', 2026), ('University of Warwick', 2026),
+         ('Universitätsbibliothek Tübingen%', 2025)]
+def keep(src='src', title='title', year='y'):
+    c = [f"{src} ilike '{n}'" + (f' and {year}={y}' if y else '') for n, y in BLOCK] + [f"{title} ilike 'Materials Data on %'"]
+    return 'not coalesce(' + ' or '.join(f'({x})' for x in c) + ',false)'
+
 
 def files():
     """列出全部作品文件，从大到小。"""

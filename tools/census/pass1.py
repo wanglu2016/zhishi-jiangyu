@@ -48,8 +48,8 @@ if __name__ == '__main__':
             for k in range(5):
                 try:
                     c.execute(f"""create table w as select cast(substr(p.id,23) as ubigint) wid, p.publication_year y, p.type ty, t.k k,
-                        coalesce(p.cited_by_count,0) c, p.title title, p.abstract_inverted_index inv, coalesce(p.is_xpac,false) x
-                        from (select id, publication_year, type, primary_topic.id tid, cited_by_count, title, is_xpac,
+                        coalesce(p.cited_by_count,0) c, p.title title, p.abstract_inverted_index inv, p.src src, coalesce(p.is_xpac,false) x
+                        from (select id, publication_year, type, primary_topic.id tid, cited_by_count, title, is_xpac, primary_location.source.display_name src,
                               case when publication_year between {Y0} and {Y1} and type in {TYPES} then abstract_inverted_index end abstract_inverted_index
                               from read_parquet('{u}')) p left join t on p.tid=t.id""")
                     break
@@ -60,7 +60,7 @@ if __name__ == '__main__':
             # 引用索引：任何类型、任何年份，只要有主题
             r = run(c, 'select wid, k, least(greatest(y-1800,0),255) y from w where k is not null and y is not null')
             index.append((plain(r['wid'], np.uint64) << np.uint64(21)) | (plain(r['k'], np.uint64) << np.uint64(8)) | plain(r['y'], np.uint64))
-            c.execute(f'create or replace table s as select * from w where not x and y between {Y0} and {Y1} and ty in {TYPES}')
+            c.execute(f'create or replace table s as select * from w where not x and y between {Y0} and {Y1} and ty in {TYPES} and {keep(year="y")}')
             r = run(c, f'select y-{Y0} y, count(*) n from s group by 1'); allyear[plain(r['y'], int)] += plain(r['n'], np.int64)
             r = run(c, f'select k, y-{Y0} y, count(*) n, count(inv) a from s where k is not null group by all')
             a, b = plain(r['k'], int), plain(r['y'], int); vol[a, b] += plain(r['n'], np.int64); absn[a, b] += plain(r['a'], np.int64)

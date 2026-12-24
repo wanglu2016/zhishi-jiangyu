@@ -6,7 +6,7 @@ IN = Path(sys.argv[1]); D = ROOT / 'data' / 'census'; t = {}
 for p in sorted(IN.glob('**/s_*.npz')):
     x = np.load(p)
     for k in x.files: t[k] = t.get(k, 0) + x[k]
-np.savez_compressed(D / 'survey.npz', **{k: v.astype(np.int32) for k, v in t.items()})
+np.savez_compressed(D / 'survey.npz', **{k: v.astype(np.int64 if v.max() > 2**31 - 1 else np.int32) for k, v in t.items()})
 c = duckdb.connect(); c.execute(f"create table s as select k,y,s,sum(n)::bigint n from read_parquet('{IN}/**/src_*.parquet') group by all")
 sp = json.load(open('spikes.json')) if Path('spikes.json').exists() else []
 out = {'spikes': {}, 'big': {}}
