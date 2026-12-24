@@ -52,7 +52,7 @@ def run(c, sql, tries=5):
     for k in range(tries):
         try:
             return c.execute(sql).fetchnumpy()
-        except duckdb.Error as e:
+        except (duckdb.IOException, duckdb.HTTPException) as e:
             print('重试', k, str(e)[:200], flush=True)
             time.sleep(5 + 10 * k)
     raise RuntimeError('读取失败')

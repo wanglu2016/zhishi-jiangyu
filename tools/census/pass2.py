@@ -5,10 +5,12 @@ from common import *
 
 i, n = int(sys.argv[1]), int(sys.argv[2]); limit = int(os.environ.get('LIMIT') or 0)
 IN = Path(sys.argv[3]); OUT = Path('out'); OUT.mkdir(exist_ok=True)
-ix = np.load(next(IN.glob('**/ix.npy')))
-wid = (ix >> np.uint64(21)); meta = (ix & np.uint64((1 << 21) - 1)).astype(np.uint32); del ix
+wid = np.load(next(IN.glob('**/ix.npy')))
+meta = np.empty(len(wid), np.uint32)
+for a_ in range(0, len(wid), 20_000_000):      # 分块拆开，省内存
+    s_ = slice(a_, a_ + 20_000_000); meta[s_] = wid[s_] & np.uint64((1 << 21) - 1); wid[s_] >>= np.uint64(21)
 th = np.load(next(IN.glob('**/p1.npz')))['threshold']
-c = connect()
+c = connect(); c.execute("set memory_limit='5GB'")
 land = np.zeros((NT, NY), np.int64)            # 当年的引用落在哪个主题
 out = np.zeros((NT, NY), np.int64)             # 该主题当年发出的引用
 out_ai = np.zeros((NT, NY), np.int64)          # 其中引到人工智能国的
@@ -21,7 +23,7 @@ thr = ' or '.join(f'(publication_year={Y0+y} and cited_by_count>{th[y]})' for y 
 for q, u in enumerate(fs):
     base = f"""from (select publication_year, cited_by_count, primary_topic.id tid, referenced_works from read_parquet('{u}')
         where publication_year between {Y0} and {Y1} and type in {TYPES} and not coalesce(is_xpac,false)) p join t on p.tid=t.id"""
-    r = run(c, f"select t.k k, publication_year-{Y0} y, unnest(list_transform(referenced_works, x -> try_cast(substr(x,23) as ubigint))) w {base} where len(referenced_works)>0")
+    r = run(c, f"select k, y, coalesce(try_cast(substr(r,23) as ubigint),0) w from (select t.k k, publication_year-{Y0} y, unnest(referenced_works) r {base})")
     k, y, w = plain(r['k'], np.int64), plain(r['y'], np.int64), plain(r['w'], np.uint64)
     refs_all += len(w)
     o = np.argsort(w, kind='stable'); k, y, w = k[o], y[o], w[o]
