@@ -19,14 +19,20 @@ AI = NAT.index('ai')
 
 
 def files():
-    m = json.load(urllib.request.urlopen('https://openalex.s3.amazonaws.com/data/parquet/works/manifest.json', timeout=60))
-    out = []
-    for e in m['entries']:
-        u = e['url'] if isinstance(e, dict) else e
-        n = (e.get('meta') or {}).get('content_length', 0) if isinstance(e, dict) else 0
-        out.append((n, u))
-    out.sort(reverse=True)
-    return [u for _, u in out if u.endswith('.parquet')]
+    """列出全部作品文件，从大到小。"""
+    import re, urllib.parse
+    out, token = [], ''
+    while True:
+        q = {'list-type': '2', 'prefix': 'data/parquet/works/', 'max-keys': '1000'}
+        if token:
+            q['continuation-token'] = token
+        x = urllib.request.urlopen('https://openalex.s3.amazonaws.com/?' + urllib.parse.urlencode(q), timeout=60).read().decode()
+        out += [(int(n), k) for k, n in re.findall(r'<Key>([^<]+)</Key>.*?<Size>(\d+)</Size>', x, re.S) if k.endswith('.parquet')]
+        m = re.search(r'<NextContinuationToken>([^<]+)<', x)
+        if not m:
+            break
+        token = m[1]
+    return [f's3://openalex/{k}' for _, k in sorted(out, reverse=True)]
 
 
 def shard(i, n, limit=0):
