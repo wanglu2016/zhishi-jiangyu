@@ -226,11 +226,11 @@
 3
 ],
 [
-"Acta Scientiarum Naturalium Universitatis Sunyatseni / article",
+"Helvetica Chimica Acta / article",
 2
 ],
 [
-"PubMed / article",
+"Chemistry of Natural Compounds / article",
 2
 ]
 ],
@@ -534,11 +534,11 @@
 122
 ],
 [
-"Elsevier eBooks / book-chapter",
+"PubMed / article",
 54
 ],
 [
-"PubMed / article",
+"Elsevier eBooks / book-chapter",
 54
 ],
 [
@@ -698,7 +698,7 @@
 23
 ],
 [
-"Microbiology Resource Announcements / article",
+"Digital Collections of Colorado (Colorado State University) / article",
 10
 ]
 ],
@@ -750,7 +750,7 @@
 39
 ],
 [
-"Genome / article",
+"Crop Science / article",
 34
 ]
 ],
@@ -812,19 +812,19 @@
 610
 ],
 [
-"Journal of the American Society for Horticultural Science / article",
-49
-],
-[
 "HortScience / article",
 49
 ],
 [
-"Acta Horticulturae / conference-paper",
-32
+"Journal of the American Society for Horticultural Science / article",
+49
 ],
 [
 "Elsevier eBooks / book-chapter",
+32
+],
+[
+"Acta Horticulturae / conference-paper",
 32
 ],
 [
@@ -1236,11 +1236,11 @@
 6
 ],
 [
-"arXiv (Cornell University) / preprint",
+"Bulletin of the American Physical Society / article",
 5
 ],
 [
-"Bulletin of the American Physical Society / article",
+"arXiv (Cornell University) / preprint",
 5
 ],
 [
@@ -1556,7 +1556,7 @@
 13
 ],
 [
-"Angewandte Chemie / article",
+"Springer eBooks / book-chapter",
 12
 ]
 ],
@@ -1574,15 +1574,15 @@
 9
 ],
 [
-"Inorganic Chemistry / article",
-8
-],
-[
 "Кристаллография / article",
 8
 ],
 [
 "Chemistry - A European Journal / article",
+8
+],
+[
+"Inorganic Chemistry / article",
 8
 ]
 ],
@@ -1686,7 +1686,7 @@
 19
 ],
 [
-"Chemistry of Natural Compounds / article",
+"Phytochemistry Letters / article",
 12
 ]
 ],
@@ -1712,7 +1712,7 @@
 6
 ],
 [
-"Diffusion fundamentals. / article",
+"Steinkopff eBooks / book-chapter",
 5
 ]
 ],
@@ -1842,7 +1842,7 @@
 26
 ],
 [
-"Chemistry of Materials / article",
+"Angewandte Chemie International Edition / article",
 26
 ]
 ],
@@ -1964,11 +1964,11 @@
 100
 ],
 [
-"（无） / article",
+"The Journal of Chemical Physics / article",
 69
 ],
 [
-"The Journal of Chemical Physics / article",
+"（无） / article",
 69
 ],
 [
@@ -2540,11 +2540,11 @@
 47
 ],
 [
-"Landbouwmechanisatie / article",
+"Agritrop (Cirad) / book",
 28
 ],
 [
-"Agritrop (Cirad) / book",
+"Landbouwmechanisatie / article",
 28
 ]
 ],
@@ -2870,11 +2870,11 @@
 17
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / book",
+"（无） / article",
 14
 ],
 [
-"（无） / article",
+"Zenodo (CERN European Organization for Nuclear Research) / book",
 14
 ],
 [
@@ -3428,7 +3428,7 @@
 8
 ],
 [
-"Cuadernos del tercer mundo / article",
+"Estudios Políticos / article",
 8
 ]
 ],
@@ -3528,11 +3528,11 @@
 11
 ],
 [
-"Institutional Repositories DataBase (IRDB) / book",
+"Palgrave Macmillan UK eBooks / book-chapter",
 6
 ],
 [
-"パ-キスタ-ン / article",
+"Institutional Repositories DataBase (IRDB) / book",
 6
 ]
 ],
@@ -3584,7 +3584,7 @@
 3
 ],
 [
-"Institutional Digital Library (Federal Senate) / book",
+"Cadernos do CEAS Revista crítica de humanidades / article",
 2
 ]
 ],
@@ -3624,11 +3624,11 @@
 34
 ],
 [
-"Religions / article",
+"（无） / article",
 18
 ],
 [
-"（无） / article",
+"Religions / article",
 18
 ],
 [
@@ -3636,7 +3636,7 @@
 15
 ],
 [
-"Fortress Press eBooks / book-chapter",
+"（无） / book-chapter",
 14
 ]
 ],
@@ -3970,11 +3970,11 @@
 24
 ],
 [
-"Metropol Verlag eBooks / book-chapter",
+"（无） / book-chapter",
 21
 ],
 [
-"（无） / book-chapter",
+"Metropol Verlag eBooks / book-chapter",
 21
 ]
 ],
@@ -4156,7 +4156,7 @@
 14
 ],
 [
-"Gimbernat: Revista d’Història de la Medicina i de les Ciències de la Salut / article",
+"DOAJ (DOAJ: Directory of Open Access Journals) / article",
 8
 ]
 ],
@@ -4182,7 +4182,7 @@
 51
 ],
 [
-"NDSU Repository (North Dakota State University) / article",
+"（无） / book",
 37
 ]
 ],
@@ -4386,11 +4386,11 @@
 16
 ],
 [
-"（无） / article",
+"Cairn.info / article",
 11
 ],
 [
-"University of Warwick / article",
+"（无） / article",
 11
 ]
 ],
@@ -5978,7 +5978,7 @@
 63
 ],
 [
-"Laboratory Investigation / article",
+"Cureus / article",
 57
 ]
 ],
@@ -6290,7 +6290,7 @@
 35
 ],
 [
-"International Journal of Clinical Obstetrics and Gynaecology / article",
+"Current Developments in Nutrition / article",
 33
 ]
 ],
@@ -6356,11 +6356,11 @@
 106
 ],
 [
-"Zeitschrift für Gastroenterologie / article",
+"Liver International / article",
 63
 ],
 [
-"Liver International / article",
+"Zeitschrift für Gastroenterologie / article",
 63
 ],
 [
@@ -6468,11 +6468,11 @@
 171
 ],
 [
-"Research Square / preprint",
+"AIDS Care / article",
 170
 ],
 [
-"AIDS Care / article",
+"Research Square / preprint",
 170
 ]
 ],
@@ -6508,11 +6508,11 @@
 173
 ],
 [
-"Frontiers in Immunology / article",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 88
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"Frontiers in Immunology / article",
 88
 ],
 [
@@ -6646,11 +6646,11 @@
 81
 ],
 [
-"BMC Nephrology / article",
+"Frontiers in Immunology / article",
 68
 ],
 [
-"Frontiers in Immunology / article",
+"BMC Nephrology / article",
 68
 ],
 [
@@ -6858,11 +6858,11 @@
 58
 ],
 [
-"Neurology / article",
+"Figshare / article",
 57
 ],
 [
-"Figshare / article",
+"Neurology / article",
 57
 ]
 ],
@@ -7014,11 +7014,11 @@
 138
 ],
 [
-"bioRxiv (Cold Spring Harbor Laboratory) / preprint",
+"Neuro-Oncology Advances / article",
 120
 ],
 [
-"Neuro-Oncology Advances / article",
+"bioRxiv (Cold Spring Harbor Laboratory) / preprint",
 120
 ]
 ],
@@ -7122,7 +7122,7 @@
 102
 ],
 [
-"DOAJ (DOAJ: Directory of Open Access Journals) / article",
+"Psycho-Oncology / article",
 96
 ]
 ],
@@ -7370,11 +7370,11 @@
 134
 ],
 [
-"BMC Ophthalmology / article",
+"Journal of Glaucoma / article",
 83
 ],
 [
-"Journal of Glaucoma / article",
+"BMC Ophthalmology / article",
 83
 ],
 [
@@ -7980,7 +7980,7 @@
 123
 ],
 [
-"BMC Pulmonary Medicine / article",
+"Research Square / preprint",
 98
 ]
 ],
@@ -8032,7 +8032,7 @@
 86
 ],
 [
-"Respiratory Care / article",
+"（无） / preprint",
 79
 ]
 ],
@@ -8288,11 +8288,11 @@
 79
 ],
 [
-"Reproductive BioMedicine Online / article",
+"Fertility and Sterility / article",
 73
 ],
 [
-"Fertility and Sterility / article",
+"Reproductive BioMedicine Online / article",
 73
 ]
 ],
@@ -8630,7 +8630,7 @@
 85
 ],
 [
-"Gastrointestinal Endoscopy / article",
+"Research Square / preprint",
 59
 ]
 ],
@@ -8656,7 +8656,7 @@
 67
 ],
 [
-"Journal of Experimental Orthopaedics / article",
+"Knee Surgery Sports Traumatology Arthroscopy / article",
 65
 ]
 ],
@@ -8734,7 +8734,7 @@
 75
 ],
 [
-"Research Square / preprint",
+"Cancers / article",
 65
 ]
 ],
@@ -9064,11 +9064,11 @@
 65
 ],
 [
-"medRxiv / preprint",
+"SSRN Electronic Journal / preprint",
 61
 ],
 [
-"SSRN Electronic Journal / preprint",
+"medRxiv / preprint",
 61
 ],
 [
@@ -9250,11 +9250,11 @@
 132
 ],
 [
-"Figshare / article",
+"Tobacco Induced Diseases / article",
 119
 ],
 [
-"Tobacco Induced Diseases / article",
+"Figshare / article",
 119
 ]
 ],
@@ -9384,7 +9384,7 @@
 52
 ],
 [
-"Bioethics / article",
+"The American Journal of Bioethics / article",
 43
 ]
 ],
@@ -9510,11 +9510,11 @@
 70
 ],
 [
-"OSF Preprints (OSF Preprints) / preprint",
+"（无） / article",
 65
 ],
 [
-"（无） / article",
+"OSF Preprints (OSF Preprints) / preprint",
 65
 ]
 ],
@@ -9550,11 +9550,11 @@
 90
 ],
 [
-"Institutional Repositories DataBase (IRDB) / article",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 74
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"Institutional Repositories DataBase (IRDB) / article",
 74
 ],
 [
@@ -9662,11 +9662,11 @@
 166
 ],
 [
-"European Journal of Nutrition / article",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 69
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"European Journal of Nutrition / article",
 69
 ],
 [
@@ -9982,7 +9982,7 @@
 87
 ],
 [
-"JMIR Formative Research / article",
+"Research Square / preprint",
 79
 ]
 ],
@@ -11256,7 +11256,7 @@
 142
 ],
 [
-"OSF Preprints (OSF Preprints) / preprint",
+"International Journal of Sports Science & Coaching / article",
 133
 ]
 ],
@@ -11798,7 +11798,7 @@
 64
 ],
 [
-"Frontiers in Immunology / article",
+"Free Radical Biology and Medicine / article",
 49
 ],
 [
@@ -11820,11 +11820,11 @@
 185
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"BMC Genomics / article",
 107
 ],
 [
-"BMC Genomics / article",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 107
 ],
 [
@@ -12674,11 +12674,11 @@
 167
 ],
 [
-"NOAA Institutional Repository / article",
+"Fisheries Research / article",
 117
 ],
 [
-"Fisheries Research / article",
+"NOAA Institutional Repository / article",
 117
 ],
 [
@@ -13076,7 +13076,7 @@
 58
 ],
 [
-"Pharmacological Research - Natural Products / article",
+"Zenodo (CERN European Organization for Nuclear Research) / conference-paper",
 51
 ]
 ],
@@ -13458,11 +13458,11 @@
 117
 ],
 [
-"Energy & Fuels / article",
+"International journal of greenhouse gas control / article",
 105
 ],
 [
-"International journal of greenhouse gas control / article",
+"Energy & Fuels / article",
 105
 ],
 [
@@ -16188,11 +16188,11 @@
 133
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"（无） / conference-paper",
 127
 ],
 [
-"（无） / conference-paper",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 127
 ],
 [
@@ -16634,11 +16634,11 @@
 67
 ],
 [
-"SSRN Electronic Journal / preprint",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 64
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"SSRN Electronic Journal / preprint",
 64
 ]
 ],
@@ -16834,11 +16834,11 @@
 256
 ],
 [
-"Energies / article",
+"arXiv (Cornell University) / preprint",
 142
 ],
 [
-"arXiv (Cornell University) / preprint",
+"Energies / article",
 142
 ],
 [
@@ -17644,15 +17644,15 @@
 87
 ],
 [
+"Bioactive Materials / article",
+78
+],
+[
 "Elsevier eBooks / book-chapter",
 78
 ],
 [
 "Journal of Functional Biomaterials / article",
-78
-],
-[
-"Bioactive Materials / article",
 78
 ]
 ],
@@ -17886,7 +17886,7 @@
 99
 ],
 [
-"CRC Press eBooks / book-chapter",
+"Journal of Computational and Applied Mathematics / article",
 87
 ]
 ],
@@ -18632,11 +18632,11 @@
 108
 ],
 [
-"SSRN Electronic Journal / preprint",
+"Buildings / article",
 86
 ],
 [
-"Buildings / article",
+"SSRN Electronic Journal / preprint",
 86
 ],
 [
@@ -18692,7 +18692,7 @@
 97
 ],
 [
-"Scientific Reports / article",
+"Materials / article",
 87
 ]
 ],
@@ -19568,11 +19568,11 @@
 858
 ],
 [
-"arXiv (Cornell University) / preprint",
+"Zenodo (CERN European Organization for Nuclear Research) / preprint",
 756
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / preprint",
+"arXiv (Cornell University) / preprint",
 756
 ],
 [
@@ -19664,11 +19664,11 @@
 325
 ],
 [
-"Pendas Jurnal Ilmiah Pendidikan Dasar / article",
+"Zenodo (CERN European Organization for Nuclear Research) / conference-paper",
 135
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / conference-paper",
+"Pendas Jurnal Ilmiah Pendidikan Dasar / article",
 135
 ],
 [
@@ -20426,11 +20426,11 @@
 413
 ],
 [
-"（无） / conference-paper",
+"SSRN Electronic Journal / preprint",
 280
 ],
 [
-"SSRN Electronic Journal / preprint",
+"（无） / conference-paper",
 280
 ],
 [
@@ -20690,11 +20690,11 @@
 180
 ],
 [
-"Lecture notes in computer science / conference-paper",
+"Scientific Reports / article",
 132
 ],
 [
-"Scientific Reports / article",
+"Lecture notes in computer science / conference-paper",
 132
 ]
 ],
@@ -21032,7 +21032,7 @@
 69
 ],
 [
-"International Journal of Economics Business and Innovation Research / article",
+"JURNAL ILMIAH EKONOMI DAN MANAJEMEN / article",
 68
 ]
 ],
@@ -21080,11 +21080,11 @@
 38
 ],
 [
-"AKADEMIK Jurnal Mahasiswa Ekonomi & Bisnis / article",
+"Indonesian Journal of Multidisciplinary on Social and Technology / article",
 32
 ],
 [
-"Indonesian Journal of Multidisciplinary on Social and Technology / article",
+"AKADEMIK Jurnal Mahasiswa Ekonomi & Bisnis / article",
 32
 ]
 ],
@@ -21162,7 +21162,7 @@
 86
 ],
 [
-"Community Development Journal Jurnal Pengabdian Masyarakat / article",
+"Pendas Jurnal Ilmiah Pendidikan Dasar / article",
 69
 ]
 ],
@@ -21500,7 +21500,7 @@
 52
 ],
 [
-"（无） / article",
+"Journal of Retailing and Consumer Services / article",
 40
 ]
 ],
@@ -21864,7 +21864,7 @@
 174
 ],
 [
-"（无） / article",
+"Springer eBooks / book-chapter",
 141
 ]
 ],
@@ -22748,7 +22748,7 @@
 88
 ],
 [
-"Springer eBooks / book-chapter",
+"Pacific-Basin Finance Journal / article",
 55
 ]
 ],
@@ -23096,11 +23096,11 @@
 192
 ],
 [
-"Routledge eBooks / book-chapter",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 161
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"Routledge eBooks / book-chapter",
 161
 ],
 [
@@ -24070,11 +24070,11 @@
 38
 ],
 [
-"JURNAL ILMIAH WAHANA PENDIDIKAN / article",
+"Zenodo (CERN European Organization for Nuclear Research) / article",
 35
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"JURNAL ILMIAH WAHANA PENDIDIKAN / article",
 35
 ]
 ],
@@ -24564,7 +24564,7 @@
 58
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"Judge Jurnal Hukum / article",
 43
 ],
 [
@@ -25132,11 +25132,11 @@
 63
 ],
 [
-"（无） / article",
+"Work / article",
 48
 ],
 [
-"Work / article",
+"（无） / article",
 48
 ],
 [
@@ -25266,11 +25266,11 @@
 107
 ],
 [
-"Routledge eBooks / book-chapter",
+"Nonprofit Business Advisor / article",
 96
 ],
 [
-"Nonprofit Business Advisor / article",
+"Routledge eBooks / book-chapter",
 96
 ]
 ],
@@ -25336,11 +25336,11 @@
 173
 ],
 [
-"（无） / article",
+"SSRN Electronic Journal / preprint",
 152
 ],
 [
-"SSRN Electronic Journal / preprint",
+"（无） / article",
 152
 ],
 [
@@ -25920,7 +25920,7 @@
 104
 ],
 [
-"（无） / article",
+"OSF Preprints (OSF Preprints) / preprint",
 103
 ]
 ],
@@ -26050,7 +26050,7 @@
 65
 ],
 [
-"Zenodo (CERN European Organization for Nuclear Research) / article",
+"Bristol University Press eBooks / book-chapter",
 62
 ]
 ],
@@ -26618,11 +26618,11 @@
 24
 ],
 [
-"Metropol Verlag eBooks / book-chapter",
+"（无） / book-chapter",
 21
 ],
 [
-"（无） / book-chapter",
+"Metropol Verlag eBooks / book-chapter",
 21
 ]
 ],
@@ -27506,7 +27506,7 @@
 62
 ],
 [
-"（无） / preprint",
+"（无） / book-chapter",
 55
 ]
 ],
