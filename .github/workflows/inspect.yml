@@ -1,0 +1,24 @@
+name: 查看全库快照
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/inspect.yml']
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          export AWS_EC2_METADATA_DISABLED=true
+          aws s3 ls --no-sign-request s3://openalex/ ; aws s3 ls --no-sign-request s3://openalex/data/ ; aws s3 ls --no-sign-request s3://openalex/data/works/ | tail -5
+          aws s3 ls --no-sign-request --recursive s3://openalex/data/works/ > w.txt ; wc -l w.txt; awk '{s+=$3} END {print s/1e9 " GB"}' w.txt; sort -k3 -n w.txt | tail -3; head -3 w.txt; tail -3 w.txt
+          aws s3 cp --no-sign-request s3://openalex/RELEASE_NOTES.txt - | head -c 2500
+          nproc; free -g | head -2; df -h / | tail -1
+      - run: |
+          export AWS_EC2_METADATA_DISABLED=true
+          F=$(awk '$3>50000000 && $4 ~ /gz$/ {print $4; exit}' w.txt); echo $F
+          time aws s3 cp --no-sign-request s3://openalex/$F x.gz --only-show-errors; ls -la x.gz
+          time (zcat x.gz | wc)
+          zcat x.gz | head -1 | python3 -c "
+          import json,sys
+          d=json.loads(sys.stdin.readline())
+          for k,v in d.items(): print(k,':',json.dumps(v)[:160])"
