@@ -22,7 +22,7 @@ fs = shard(i, n, limit); t0 = time.time()
 thr = ' or '.join(f'(publication_year={Y0+y} and cited_by_count>{th[y]})' for y in range(NY))
 for q, u in enumerate(fs):
     base = f"""from (select publication_year, cited_by_count, primary_topic.id tid, referenced_works from read_parquet('{u}')
-        where publication_year between {Y0} and {Y1} and type in {TYPES} and not coalesce(is_xpac,false) and {keep('primary_location.source.display_name','title','publication_year')}) p join t on p.tid=t.id"""
+        where publication_year between {Y0} and {Y1} and type in {TYPES} and not coalesce(is_xpac,false) and {counted('primary_location.source.display_name','title','publication_year')}) p join t on p.tid=t.id"""
     r = run(c, f"select k, y, coalesce(try_cast(substr(r,23) as ubigint),0) w from (select t.k k, publication_year-{Y0} y, unnest(referenced_works) r {base})")
     k, y, w = plain(r['k'], np.int64), plain(r['y'], np.int64), plain(r['w'], np.uint64)
     refs_all += len(w)

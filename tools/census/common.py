@@ -24,7 +24,7 @@ BLOCK = [('Zenodo%', None), ('Time to knit', None), ('OLAC - Open Language%', No
          ('Numerical data and functional relationships%', None), ('HU Berlin - Felix Mendelssohn%', None), ('Natual Products Magnetic Resonance Database', None),
          ('Small Bodies Node%', None), ('Hispana', None), ('ESCRS Abstracts', None), ('Columbia Academic Commons%', 2026), ('University of Warwick', 2026),
          ('Universitätsbibliothek Tübingen%', 2025)]
-def keep(src='src', title='title', year='y'):
+def counted(src='src', title='title', year='y'):
     c = [f"{src} ilike '{n}'" + (f' and {year}={y}' if y else '') for n, y in BLOCK] + [f"{title} ilike 'Materials Data on %'"]
     return 'not coalesce(' + ' or '.join(f'({x})' for x in c) + ',false)'
 

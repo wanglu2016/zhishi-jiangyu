@@ -2246,7 +2246,7 @@ T14224,油气环境问题,"Oil, Gas, and Environmental Issues",energy,2105,Gas F
 T13870,环境生态研究,Environmental and Ecological Studies,energy,2105,Renewable Energy; Climate Change; Environmental Impact Assessment; Sustainable Development; Ecosystem Approach; Energy Policy Analysis
 T13975,能源经济趋势,"Energy, Economy, and Technology Trends",energy,2105,Energy Internet; Smart Products; Industrial Revolution; Sustainability; Digital Transformation; Globalization
 T13331,能源环境可持续,Energy and Environmental Sustainability,energy,2105,Renewable Energy; Investment Strategies; Sustainable Development; Fuzzy Decision Making; Global Indicators; Green Supply Chain Management
-T13045,工业工程技术,Industrial Engineering and Technologies,energy,2105,Digital Economy; Sustainable Development; Energy Efficiency; Carbon Sequestration; Hydrogen Initiatives; Lithium-Ion Batteries
+T13045,低碳工业技术,Industrial Engineering and Technologies,energy,2105,Digital Economy; Sustainable Development; Energy Efficiency; Carbon Sequestration; Hydrogen Initiatives; Lithium-Ion Batteries
 T10206,荟萃分析与系统综述,Meta-analysis and systematic reviews,math,1804,PRISMA Statement; Meta-Analysis; Quality Assessment; Publication Bias; Evidence Synthesis; Reporting Guidelines
 T11443,统计过程监控,Advanced Statistical Process Monitoring,math,1804,Statistical Process Control; Healthcare Improvement; Control Charts; Multivariate Monitoring; Quality Assurance; Linear Profiles
 T13309,测量信度,Reliability and Agreement in Measurement,math,1804,Inter-Rater Reliability; Kappa Statistic; Agreement Measures; Observer Agreement; Statistical Methods; Reliability Analysis
@@ -3175,7 +3175,7 @@ T11864,供应链韧性,Supply Chain Resilience and Risk Management,biz,1408,Supp
 T12958,数字经济与转型,Digital Economy and Transformation,biz,1408,Digital Transformation; Sustainable Development Goals; Economic Performance; Innovation Networks; Global Competitiveness; Knowledge Management
 T12225,企业政治关联,Political Influence and Corporate Strategies,biz,1408,Political Connections; Corporate Lobbying; Interest Groups; Firm Performance; Regulatory Influence; Campaign Contributions
 T12933,特许经营,Franchising Strategies and Performance,biz,1408,Franchising; Organizational Learning; Chain Performance; Entrepreneurial Strategy; Retail Contracting; International Markets
-T13384,区域创新,Regional Economic Development and Innovation,biz,1408,Strategizing; Regional Development; Innovation Ecosystems; Sustainable Development; Digital Transformation; Vocational Education
+T13384,区域创新战略,Regional Economic Development and Innovation,biz,1408,Strategizing; Regional Development; Innovation Ecosystems; Sustainable Development; Digital Transformation; Vocational Education
 T13810,流媒体与付费电视,"Streaming Video, Pay-TV and OTT Media Services",biz,1408,OTT Services; Telecom Service Providers; Media Streaming; COVID-19 Lockdown; Consumer Preferences; Digital Customer Ownership
 T12926,商业策略研究,Business Strategies and Management Research,biz,1408,Research Methods; Qualitative Research; Quantitative Research; Leadership; Social Science; Data Collection
 T10910,公司治理管理,Corporate Governance and Management,biz,1408,Information Technology; Value Chains; Digital Capital; Accrual Accounting; Customer Retention Management; Investment Decisions
@@ -3423,7 +3423,7 @@ T14498,学习技术,Educational Technology in Learning,edu,3304,Digital Educatio
 T12060,儿童与数字技术,Child Development and Digital Technology,edu,3304,Parental Mediation; Digital Technology; Early Childhood; Screen Time; Media Exposure; Child Development
 T13737,批判教育学,Critical and Liberation Pedagogy,edu,3304,Critical Pedagogy; Paulo Freire; Neoliberalism; Education; Social Justice; Empowerment
 T10561,教育研究方法,Educational Research and Methods,edu,3304,Research Methods; Qualitative Research; Quantitative Research; Educational Research; Teaching Strategies; Curriculum Development
-T12616,宗教教育,Religious Education and Schools,edu,3304,Religious Education; Diversity; Schools; Cultural; Identity; Multiculturalism
+T12616,学校宗教教育,Religious Education and Schools,edu,3304,Religious Education; Diversity; Schools; Cultural; Identity; Multiculturalism
 T13368,大学改革,University Challenges and Reforms,edu,3304,Neoliberalism; Digital Age; University; Democracy; Globalization; Technology
 T12408,高教数字化,Digital Transformation of Higher Education,edu,3304,Digital Transformation; Higher Education; Educational Technology; Distance Learning; E-Learning; Pedagogy
 T12573,教育数字技术,Education and Digital Technologies,edu,3304,Social Network Analysis; WebQuests; Educational Technology; Digital Literacy; Media Education; Information Society
@@ -3471,7 +3471,7 @@ T13386,教师发展与方法,Educational Methods and Teacher Development,edu,330
 T14229,体育游戏,Physical education and sports games research,edu,3304,Emotions; Traditional Games; Sports; Emotional Intelligence; Physical Education; Cooperation-Opposition Games
 T13081,数字教育与社会,Digital Education and Society,edu,3304,Postdigital Education; Technology-Enhanced Learning; Digital Pedagogy; Covid-19 Impact; Networked Learning; Critical Perspectives
 T13853,教师评估,Teacher Education and Assessments,edu,3304,Performance Assessment; Teacher Preparation; edTPA; Student Learning; Privacy Protection; Technology Integration
-T14287,音乐教育,Music Education and Analysis,edu,3304,Inclusive Education; Social Media; Special Needs; Teacher Training; Cultural Diversity; Adaptive Learning
+T14287,音乐教学与包容教育,Music Education and Analysis,edu,3304,Inclusive Education; Social Media; Special Needs; Teacher Training; Cultural Diversity; Adaptive Learning
 T13207,青少年用药与出勤,Youth Substance Use and School Attendance,edu,3304,School Absenteeism; Truancy; Hikikomori; Adolescent Mental Health; School Refusal Behavior; Youth Social Withdrawal
 T14136,教育与军民融合,Education and Military Integration,edu,3304,Student Veterans; Transition; Higher Education; Combat; Support Programs; Community College
 T12556,教育方法分析,Educational Methods and Analysis,edu,3304,21st Century Skills; Content Analysis; Educational Research; Curriculum Evaluation; Teacher Training; Bibliometric Analysis
@@ -3715,7 +3715,7 @@ T11168,国际发展与援助,International Development and Aid,soc,3303,Foreign 
 T11862,农业土地与乡村,"Agriculture, Land Use, Rural Development",soc,3303,Agroecology; Food Sovereignty; Land Grabbing; Sustainable Agriculture; Globalization; Smallholder Farmers
 T12348,农村发展,Rural Development and Agriculture,soc,3303,Agriculture; Family Farming; Rural Policy; Food Security; Sustainability; Social Development
 T11556,贫困与儿童福利,"Poverty, Education, and Child Welfare",soc,3303,Conditional Cash Transfers; School Subsidies; Education Policies; Orphan Care; Poverty Reduction; Gender Inequality
-T12636,区域创新,Regional Development and Innovation,soc,3303,Rural Development; Territorial Innovation; Local Economic Growth; Globalization Impact; Sustainable Agriculture; Community Participation
+T12636,地方创新,Regional Development and Innovation,soc,3303,Rural Development; Territorial Innovation; Local Economic Growth; Globalization Impact; Sustainable Agriculture; Community Participation
 T12667,俄罗斯经济技术,Economic and Technological Developments in Russia,soc,3303,Economic Development; Innovation; Climate Change; Global Economy; Russian Economy; Digital Transformation
 T13502,社区可持续发展,Community and Sustainable Development,soc,3303,Community Development; Leadership; Qualitative Research; Sustainable Livelihoods; Rural Development; Social Capital
 T12490,服装纺织业,"Garment and Textile Industry, Labor and Trade",soc,3303,Garment Industry; Labor Conditions; Socio-Economic Impact; Supply Chain Management; Worker Health; Trade Regulations
@@ -4374,7 +4374,7 @@ T13059,宗教与生态,"Religion, Ecology, and Ethics",phil,1212,Religion; Envir
 T13356,近代早期女作家,Early Modern Women Writers,phil,1212,Early Modern Catholicism; Women in Religion; Counter-Reformation; Convents and Monasteries; Catholic Identity; Gender Dynamics
 T13277,媒介与宗教,"Media, Religion, Digital Communication",phil,1212,Digital Religion; Internet; Religious Authority; Online Community; Cyberspace; Mediatization
 T14210,历史语言研究,Historical and Linguistic Studies,phil,1212,Christian-Muslim Relations; Gospel Translation; Early Christian Apologetics; Islamic Manuscripts; Eusebian Apparatus; Medieval Synagogue
-T14321,宗教教育,"Religion, Theology, and Education",phil,1212,Religious Education; Interreligious Relations; Islamic Religious Education; Mediendidaktik; Migrant Organizations; Muslimische Wohlfahrtspflege
+T14321,神学与宗教教育,"Religion, Theology, and Education",phil,1212,Religious Education; Interreligious Relations; Islamic Religious Education; Mediendidaktik; Migrant Organizations; Muslimische Wohlfahrtspflege
 T14426,宗教性别与启蒙,"Religion, Gender, and Enlightenment",phil,1212,Mary Wollstonecraft; Quakerism; Feminism; Religion; Gender; Violence
 T14063,哲学文化杂论,Diverse Philosophical and Cultural Studies,phil,1212,Interfaith Dialogue; Religious Diversity; Ethnicity; Philosophy; Bioinformatics; Ensemble Learning Algorithms
 T14132,医学与伊斯兰,Medical Research and Islamic Perspectives,phil,1212,Hadith; Methodology; Islamic Law; Phytochemical Analysis; Ethnobotany; Human Rights

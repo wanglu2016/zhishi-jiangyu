@@ -15,9 +15,25 @@ T = {t['id']: t for t in json.load(open(B / 'topics.json'))}
 
 # 重排：同一国、同一省的城放在一起
 key = {n[0]: i for i, n in enumerate(NATIONS)}
+Y0 = 1980
 order = sorted(range(NT), key=lambda i: (key[ROWS[i]['nation']], ROWS[i]['province'] if ROWS[i]['nation'] != 'ai' else str(1000 + list(AI_PROVINCES).index(ROWS[i]['province'])), -int(d['vol'][i].sum())))
 ROWS = [ROWS[i] for i in order]
 num = {k: d[k][order] if d[k].shape[:2] == (NT, NY) else d[k] for k in d.files}
+# 修补。① 某一年突然涨到前后几年的两倍以上、随即落回的，多是成批补录，压回前后年份的中位数；
+# ② 2002 年：IEEE 把许多更早的会议论文登记在这一年，产量与引用的份额都改用 2001、2003 两年的平均
+fix = []
+v = num['vol'].astype(float)
+for t in range(NT):
+    for y in range(1, NY - 1):
+        nb = [num['vol'][t, k] for k in range(max(0, y - 3), min(NY, y + 4)) if k != y]; m = float(np.median(nb)); side = max(num['vol'][t, y - 1], num['vol'][t, y + 1])
+        if y != 22 and v[t, y] > 1000 and v[t, y] > 2 * max(m, 1) and v[t, y] > 1.6 * side: fix.append((Y0 + y, ROWS[t]['id'], ROWS[t]['zh'], int(v[t, y]), int(m))); v[t, y] = m
+for a in (v, num['land'].astype(float)):
+    s2 = a / a.sum(0); a[:, 22] = (s2[:, 21] + s2[:, 23]) / 2 * a[:, 22].sum()
+    if a is v: num['vol'] = np.round(a).astype(np.int64)
+    else: num['land'] = np.round(a).astype(np.int64)
+import csv
+with open(ROOT / 'data' / 'repairs.csv', 'w', encoding='utf8', newline='') as f: w = csv.writer(f); w.writerow(['年份', '主题编号', '主题', '原来的篇数', '改成']); w.writerows(sorted(fix))
+print('修补', len(fix), '处')
 provs, pid = [], {}
 for i, r in enumerate(ROWS):
     k = (r['nation'], r['province'])

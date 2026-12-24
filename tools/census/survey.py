@@ -31,7 +31,7 @@ case = """case when s ilike 'zenodo%' then 3 when s ilike 'ssrn%' then 4 when s 
 for q, u in enumerate(fs):
     for a in range(5):
         try:
-            c.execute(f"""create or replace table w as select t.k k, publication_year-{Y0} y, type ty, {keep('primary_location.source.display_name','title','publication_year')} kp, length(abstract_inverted_index) len, primary_location.source.display_name s, primary_location.source.type st, language lg,
+            c.execute(f"""create or replace table w as select t.k k, publication_year-{Y0} y, type ty, {counted('primary_location.source.display_name','title','publication_year')} kp, length(abstract_inverted_index) len, primary_location.source.display_name s, primary_location.source.type st, language lg,
               case when publication_year>={Y3} and language='en' and abstract_inverted_index is not null then list_distinct(regexp_extract_all(lower(abstract_inverted_index), '{RX}', 1)) end ws
               from read_parquet('{u}') p join t on p.primary_topic.id=t.id where publication_year between {Y0} and {Y1} and type in {TYPES} and not coalesce(is_xpac,false)"""); break
         except (duckdb.IOException, duckdb.HTTPException) as e: print('重试', str(e)[:200], flush=True); time.sleep(5 + 10 * a)
