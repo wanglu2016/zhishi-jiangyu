@@ -7,18 +7,19 @@ jobs:
   look:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - shell: bash {0}
+        run: |
           export AWS_EC2_METADATA_DISABLED=true
-          aws s3 ls --no-sign-request s3://openalex/ ; aws s3 ls --no-sign-request s3://openalex/data/ ; aws s3 ls --no-sign-request s3://openalex/data/works/ | tail -5
-          aws s3 ls --no-sign-request --recursive s3://openalex/data/works/ > w.txt ; wc -l w.txt; awk '{s+=$3} END {print s/1e9 " GB"}' w.txt; sort -k3 -n w.txt | tail -3; head -3 w.txt; tail -3 w.txt
-          aws s3 cp --no-sign-request s3://openalex/RELEASE_NOTES.txt - | head -c 2500
+          aws s3 cp --no-sign-request s3://openalex/README.txt - ; aws s3 cp --no-sign-request s3://openalex/RELEASE_NOTES.txt r.txt --only-show-errors; head -c 1800 r.txt
+          for k in parquet jsonl; do echo "== $k"; aws s3 ls --no-sign-request s3://openalex/data/$k/; aws s3 ls --no-sign-request --recursive s3://openalex/data/$k/works/ > $k.txt ; wc -l $k.txt; awk '{s+=$3} END {print s/1e9 " GB"}' $k.txt; sort -k3 -n $k.txt | tail -2; head -3 $k.txt; tail -3 $k.txt; done
           nproc; free -g | head -2; df -h / | tail -1
-      - run: |
-          export AWS_EC2_METADATA_DISABLED=true
-          F=$(awk '$3>50000000 && $4 ~ /gz$/ {print $4; exit}' w.txt); echo $F
-          time aws s3 cp --no-sign-request s3://openalex/$F x.gz --only-show-errors; ls -la x.gz
-          time (zcat x.gz | wc)
-          zcat x.gz | head -1 | python3 -c "
-          import json,sys
-          d=json.loads(sys.stdin.readline())
-          for k,v in d.items(): print(k,':',json.dumps(v)[:160])"
+          pip install -q duckdb; cat > t.py <<'P'
+          import duckdb,time
+          c=duckdb.connect();c.execute("install httpfs;load httpfs;set s3_region='us-east-1'")
+          fs=[l.split()[3] for l in open('parquet.txt') if l.strip().endswith('.parquet')]
+          f=sorted(fs)[len(fs)//2];u=f"s3://openalex/{f}";print(u)
+          for r in c.execute(f"describe select * from read_parquet('{u}')").fetchall(): print(r[0],r[1][:300])
+          print(c.execute(f"select count(*) from read_parquet('{u}')").fetchall())
+          print(c.execute(f"select path_in_schema,sum(total_compressed_size)/1e6 mb from parquet_metadata('{u}') group by 1 order by 2 desc limit 25").fetchall())
+          P
+          python3 t.py
