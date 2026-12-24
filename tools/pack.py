@@ -27,13 +27,11 @@ for p in M['provs']: n = len(p['topics']); assert p['topics'] == list(range(a, a
 info = json.load(open(ROOT / 'data' / 'census' / 'info.json'))
 head = {'y0': 1980, 'ny': NY, 'info': info, 'nations': [[m['id'], m['name'], m['fam']] for m in M['nations']], 'provs': provs,
         'topics': [[r['id'], r['zh'], r['en']] for r in R], 'total': N['vol'].sum(0).tolist(), 'allyear': N['allyear'].tolist()}
-age = N['age'].astype(np.int64)
 arrays = [(k, N[k]) for k in ('vol', 'land', 'men', 'gen', 'absn', 'out', 'out_ai')]
 imp = np.fromfile(B / 'imp.bin', '<f8').reshape(NT, NY); arrays.append(('imp', np.round(imp)))
 arrays.append(('impraw', N['imp']))
 arrays.append(('flow', N['flow'].reshape(NY, -1).T))
 write('data', head, arrays)
-write('extra', {'kw': [r['keywords'] for r in R]}, [('age', age.reshape(NY * NN, 101))])
 for k in ('vol', 'land', 'imp'):
     L = np.fromfile(B / f'layout_{k}.bin', '<f4').reshape(NY, NN + NP + NT, 3).astype(float)
     grp = [np.arange(NN)] + [np.array(M['nations'][n]['prov']) + NN for n in range(NN)] + [np.arange(p[2], p[3]) + NN + NP for p in provs]
@@ -42,5 +40,5 @@ for k in ('vol', 'land', 'imp'):
         xy = L[-1, g, :2]; s = max(0.05, np.sqrt(np.prod(xy.max(0) - xy.min(0) + 1) / len(g))) * 0.012; step.append(round(float(s), 5)); W[g] = np.round(L[:, g, 2].T / s)
     write('layout_' + k, {'step': step, 'q': 0.02}, [('x', np.round(L[:, :, 0].T / 0.02)), ('y', np.round(L[:, :, 1].T / 0.02)), ('w', W)])
 w = json.load(open(ROOT / 'data' / 'census' / 'works.json'))
-raw = json.dumps([w.get(r['id'], []) for r in R], ensure_ascii=False, separators=(',', ':')).encode()
+raw = json.dumps([[r['keywords'], w.get(r['id'], [])] for r in R], ensure_ascii=False, separators=(',', ':')).encode()
 z = base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode(); (A / 'works.js').write_text(f'(window.ZS=window.ZS||{{}}).works="{z}";\n'); print('works', len(raw) // 1024, '→', len(z) // 1024, 'KB')

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人类知识疆域图</title>
+<meta name="description" content="一张会动的知识地图：1980 年到 2026 年，全世界两亿多篇论文和书，按学问划分成 30 国、257 省、4,403 城。面积是份额。看人工智能和别的学问怎样消长。">
+<meta property="og:title" content="人类知识疆域图">
+<meta property="og:description" content="1980—2026，知识的版图怎样变。面积是份额，拖动年份就能看见消长。">
+<meta property="og:image" content="https://wanglu2016.github.io/zhishi-jiangyu/assets/preview.jpg">
+<meta name="theme-color" content="#e6eef1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="map-page">
+<div id="app">
+  <main id="stage">
+    <canvas id="map" tabindex="0" role="img" aria-label="知识疆域图。可拖动、缩放、点击。"></canvas>
+    <header id="title">
+      <h1>人类知识疆域图</h1>
+      <p id="year" class="num" aria-live="polite">2026</p>
+      <p id="sub"></p>
+    </header>
+    <div id="controls">
+      <div class="ctl"><span class="ctl-name" id="l-size">面积看</span><div class="seg" role="group" aria-labelledby="l-size" id="ruler"></div></div>
+      <div class="ctl"><span class="ctl-name" id="l-color">颜色看</span><div class="seg" role="group" aria-labelledby="l-color" id="mode"></div></div>
+      <div class="ctl" id="win-ctl" hidden><span class="ctl-name" id="l-win">和</span><div class="seg" role="group" aria-labelledby="l-win" id="win"></div><span class="ctl-name">年前比</span></div>
+      <label class="ctl check" id="grow-ctl"><input type="checkbox" id="grow"><span>陆地随总量长大</span></label>
+    </div>
+    <div id="find">
+      <input id="q" type="search" placeholder="找一门学问，如 蛋白质、儒学" autocomplete="off" aria-label="找一门学问" role="combobox" aria-expanded="false" aria-controls="hits">
+      <ul id="hits" role="listbox" hidden></ul>
+    </div>
+    <div id="legend" aria-hidden="true"></div>
+    <div id="zoom"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="缩小">－</button><button id="zfit">全图</button></div>
+    <div id="tip" hidden></div>
+    <p id="load">正在展开地图……</p>
+  </main>
+  <section id="time" aria-label="时间轴">
+    <button id="play" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-i" d="M7 4v16l13-8z"/></svg></button>
+    <div id="tl-wrap"><canvas id="tl"></canvas><input id="yr" type="range" min="1980" max="2026" step="1" value="2026" aria-label="年份"></div>
+  </section>
+  <aside id="panel">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="body" role="tabpanel" tabindex="-1"></div>
+  </aside>
+</div>
+<script src="assets/geo.js"></script>
+<script src="assets/codec.js"></script>
+<script src="assets/story.js"></script>
+<script src="assets/map.js"></script>
+</body>
+</html>

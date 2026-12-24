@@ -1,0 +1,19 @@
+.fx { background: #fff; font-size: 17px; line-height: 1.85; }
+.fx .top { padding: 14px 24px; font-size: 14px; border-bottom: 1px solid var(--rule); }
+.fx main { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+.fx .lead { max-width: 720px; padding: 64px 0 24px; }
+.fx h1 { font: 700 44px/1.3 var(--serif); text-wrap: balance; }
+.fx .lead p { margin-top: 20px; }
+.fx section { padding-top: 72px; }
+.fx h2 { font: 700 28px/1.45 var(--serif); max-width: 760px; word-break: keep-all; overflow-wrap: anywhere; }
+.fx section > p { max-width: 720px; margin-top: 16px; }
+.fx section > p.q { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+.fx figure { margin: 24px 0 0; } .fx figcaption { font-weight: 700; font-size: 15px; line-height: 1.5; margin-bottom: 8px; } .fx figcaption span { font-weight: 400; color: var(--ink-2); font-size: 13.5px; display: block; }
+.fx svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; } .fx svg text { font-family: var(--sans); font-size: 12.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; } .fx svg text.k { fill: #000; } .fx svg text.b { fill: #000; font-weight: 700; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; } .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; } .many { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 28px; } .many figure { margin-top: 14px; } .many figcaption, .tri figcaption { font-size: 14px; margin-bottom: 4px; }
+.fx details { margin-top: 8px; font-size: 13px; color: var(--ink-2); } .fx summary { cursor: pointer; width: max-content; } .fx details div { max-height: 300px; overflow: auto; margin-top: 6px; border: 1px solid var(--rule); }
+.fx table { border-collapse: collapse; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; } .fx th, .fx td { padding: 4px 12px; border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; } .fx th { font-weight: 400; color: var(--ink-2); } .fx th:first-child, .fx td:first-child { text-align: left; }
+.fx table.big { font-size: 15px; width: 100%; margin-top: 20px; } .fx table.big td { padding: 6px 12px 6px 0; } .fx table.big th { padding: 0 12px 4px 0; border: 0; font-size: 13px; } .fx table.big td a { text-decoration-color: var(--rule-2); }
+#ftip { position: fixed; z-index: 9; pointer-events: none; background: #000; color: #fff; font-size: 13px; line-height: 1.6; padding: 8px 12px; max-width: 300px; } #ftip b { font-weight: 700; } #ftip i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: 4px; }
+.fx footer { margin-top: 88px; padding-top: 20px; border-top: 1px solid #000; font-size: 14px; color: var(--ink-2); max-width: 720px; }
+@media (max-width: 760px) { .fx { font-size: 16px; } .fx main { padding: 0 16px 60px; } .fx .lead { padding-top: 36px; } .fx h1 { font-size: 31px; } .fx h2 { font-size: 22px; } .fx section { padding-top: 56px; } .pair, .tri { grid-template-columns: minmax(0, 1fr); } .many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; } .fx table.big { font-size: 13.5px; } .fx table.big .opt { display: none; } .fx table.big td:first-child { white-space: normal; } .fx table.big th { white-space: normal; vertical-align: bottom; } .fx table.big td, .fx table.big th { padding-right: 8px; } }
