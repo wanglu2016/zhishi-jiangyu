@@ -3,13 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       limit: { description: '每组只读几个文件（0 = 全部）', default: '0' }
-  push:
-    paths: ['tools/census/**', '.github/workflows/census.yml']
 permissions:
   contents: write
 concurrency: { group: census, cancel-in-progress: true }
 env:
-  LIMIT: ${{ github.event_name == 'push' && '1' || inputs.limit }}
+  LIMIT: ${{ inputs.limit }}
   SHARDS: '18'
 jobs:
   first:
